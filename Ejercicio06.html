@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página Super Base</title>
+
+  <!-- ================== ESTILOS (CSS) ================== -->
+  <style>
+    /* Variables para que cambiar colores/tipografías sea fácil */
+    :root{
+      --color-fondo: #8094e2;          /* TODO: cambia el color de fondo */
+      --color-texto: #222;             /* TODO */
+      --color-primario: #7c5cff;       /* TODO */
+      --color-secundario: #ffb703;     /* TODO */
+      --color-header: #13122b;         /* TODO */
+      --fuente-base: system-ui, Arial, sans-serif; /* TODO: cambia la fuente */
+      --radio: 16px;
+      --sombra: 0 10px 28px rgba(0,0,0,.10);
+      --gradiente: linear-gradient(120deg, var(--color-primario), var(--color-secundario));
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0; padding:0;
+      font-family: var(--fuente-base);
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.6;
+    }
+
+    /* Encabezado con gradiente */
+    header{
+      background: var(--gradiente);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    .logo{
+      display:inline-block;
+      font-weight: 800;
+      letter-spacing: .5px;
+      padding: 6px 12px;
+      background: rgba(255,255,255,.12);
+      border-radius: 999px;
+    }
+    nav{
+      margin-top: 12px;
+    }
+    nav a{
+      color: #fff; text-decoration: none;
+      margin: 0 10px; font-weight: 600;
+      padding: 6px 10px; border-radius: 8px;
+      transition: transform .15s ease, background .2s ease;
+    }
+    nav a:hover{ background: rgba(255,255,255,.18); transform: translateY(-2px); }
+
+    /* Contenedor principal */
+    .contenedor{ max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+
+    /* Tarjetas reutilizables */
+    .tarjeta{
+      background: #fff; border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      padding: 20px; margin: 16px 0;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .tarjeta:hover{ transform: translateY(-4px); box-shadow: 0 14px 34px rgba(0,0,0,.14); }
+
+    /* Botón principal */
+    .boton{
+      display:inline-block; padding: 10px 16px; border-radius: 999px;
+      background: var(--color-primario); color:#fff; text-decoration:none; font-weight:700;
+      transition: transform .15s ease, filter .2s ease;
+    }
+    .boton:hover{ transform: translateY(-2px); filter: brightness(1.05); }
+
+    /* Sección hero */
+    .hero h1{ margin: 0 0 8px; font-size: 32px; }
+    .hero p{ margin: 0 0 14px; opacity: .9; }
+
+    /* Galería simple */
+    .galeria{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      margin-top: 8px;
+    }
+    .galeria img{ width:100%; border-radius: 12px; display:block; }
+
+    /* Listas */
+    .dos-columnas{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    ul { padding-left: 20px; }
+    ol { padding-left: 20px; }
+    li { margin: 6px 0; }
+
+    /* Cita */
+    blockquote{
+      border-left: 6px solid var(--color-primario);
+      padding-left: 12px; margin: 8px 0; font-style: italic; opacity: .9;
+    }
+
+    /* Tabla mini-menú */
+    table{
+      width:100%; border-collapse: collapse; overflow:hidden; border-radius: 12px;
+      box-shadow: var(--sombra);
+    }
+    th, td{ padding: 12px; text-align: left; }
+    thead{ background: #f1f1ff; }
+    tbody tr:nth-child(even){ background: #fafafe; }
+
+    /* Formulario sencillo */
+    .form{
+      display:grid; gap:10px; max-width: 420px;
+    }
+    input[type="text"], input[type="email"]{
+      width:100%; padding:10px 12px; border-radius: 10px; border:1px solid #ddd;
+      outline:none;
+    }
+    input[type="text"]:focus, input[type="email"]:focus{ border-color: var(--color-primario); }
+
+    /* Footer */
+    footer{
+      text-align:center; padding: 24px; margin-top: 24px;
+      color:#555; background:#eee;
+    }
+
+    /* Efecto divertido (animación) */
+    @keyframes palpitar{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.04);} }
+    .wow{ animation: palpitar 1.8s infinite; }
+  </style>
+</head>
+
+<body>
+  <!-- =============== HEADER / NAV =============== -->
+  <header>
+    <div class="logo">𝓟𝓵𝓪𝓷𝓽𝓪𝓼 𝓜𝓮𝓭𝓲𝓬𝓲𝓷𝓪𝓵𝓮𝓼</div> <!-- cambio 1 -->
+    <nav>
+      <a href="#inicio">𝓘𝓷𝓲𝓬𝓲𝓸</a>
+      <a href="#galeria">𝓖𝓪𝓵𝓮𝓻𝓲𝓪</a>
+      <a href="#menu">𝓜𝓮𝓷ú</a>
+      <a href="#contacto">𝓒𝓸𝓷𝓽𝓪𝓬𝓽𝓸</a> <!-- cambio 2 -->
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <!-- =============== HERO =============== -->
+    <section id="inicio" class="tarjeta hero">
+      <h1 class="wow">¡Variedades de plantas! 🚀</h1>
+      <p>Las plantas medicinales son plantas utilizadas con fines curativos, preventivos o para aliviar síntomas, gracias a sus principios activos y a la fitoterapia. Estas prácticas medicinales ancestrales forman parte de la medicina tradicional, son importantes cultural y económicamente, y se utilizan en la elaboración de remedios caseros, cosméticos e incluso en el desarrollo de fármacos modernos.</p> <!-- cambio 03 -->
+      <a class="boton" href="https://psicologiaymente.com/salud/plantas-medicinales" target="_blank" rel="noopener">Aprende sobre cada una.</a>
+    </section>
+
+    <!-- =============== LISTAS (para practicar HTML) =============== -->
+    <section class="tarjeta">
+      <h2>¿Qué son y para qué se usan?</h2>
+      <div class="dos-columnas">
+        <div>
+          
+          <ul>
+            <li>Definición: Son plantas que, por sus compuestos químicos, se emplean para la salud con fines terapéuticos, aromáticos o culinarios. </li>
+            <li>Usos comunes: Ayudan a aliviar síntomas de enfermedades leves, prevenir dolencias, mejorar la energía, relajar el cuerpo, o incluso a perder peso. </li>
+            <li>Fitoterapia: Es el uso de productos de origen vegetal con el fin de prevenir, curar o aliviar síntomas y enfermedades. </li>
+           
+          </ul>
+        </div>
+        <div>
+          <h2>¿Por qué son importantes?</h2> <!-- cambio 04 -->
+          <ol>
+            <li>Tradición ancestral: Se utilizan desde tiempos prehistóricos en diversas culturas para tratar problemas de salud. </li>
+            <li>Beneficios nutricionales y de salud: Aportan activos beneficiosos para la salud y el bienestar del ser humano. </li>
+            <li>Fuente de compuestos activos: Contienen principios activos que son la base de muchos medicamentos modernos. </li>
+            <li>Importancia económica y social: Son valiosas para las comunidades pequeñas, que las usan en prácticas ancestrales y que se basan en el conocimiento tradicional. .</li>
+            
+          </ol>
+        </div>
+      </div>
+      <blockquote>Consultar a un profesional: Es fundamental consultar a un médico o farmacéutico antes de usar plantas medicinales para asegurar que sean seguras y adecuadas para tus necesidades. </blockquote> <!-- cambio 07 -->
+    </section>
+
+    <!-- =============== GALERÍA =============== -->
+    <section id="galeria" class="tarjeta">
+      <h2>Galería</h2>
+      <div class="galeria">
+        <img src="Imagenes/a565dd962ec5025740f195be8b9a2c76.jpg" alt="Imagen 1">
+        <img src="Imagenes/images (1).jpg" alt="Imagen 2">
+        <img src="Imagenes/images (2).jpg" alt="Imagen 3">
+        <img src="Imagenes/images.jpg" alt="Imagen 4">
+      </div>
+    </section>
+
+    
+
+   
+
+    <!-- =============== FORMULARIO SENCILLO =============== -->
+    <section id="contacto" class="tarjeta">
+      <h2>Contáctame</h2>
+      <form class="form">
+        <input type="text" placeholder="Tu nombre" />
+        <input type="email" placeholder="Tu correo" />
+        <button class="boton" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Talento tech. 
+      Programación Leticia Amazonas.</p>
+  </footer>
+</body>
+</html>
+
